@@ -1,0 +1,65 @@
+import React, { useState } from "react";
+<div className="flex h-screen w-full bg-black text-white relative">
+{/* Sidebar */}
+<div
+className={`$${sidebarOpen ? "w-64" : "w-16"} bg-black/70 backdrop-blur-xl border-r border-gray-700 p-4 transition-all duration-300 overflow-y-auto`}
+>
+<Button
+variant="ghost"
+className="text-white mb-6"
+onClick={() => setSidebarOpen(!sidebarOpen)}
+>
+{sidebarOpen ? "Hide" : "Show"}
+</Button>
+
+
+{sidebarOpen && (
+<ul className="space-y-4 text-lg">
+<li className="hover:text-yellow-500 cursor-pointer">Packages</li>
+<li className="hover:text-yellow-500 cursor-pointer">Promotions</li>
+<li className="hover:text-yellow-500 cursor-pointer">Cart</li>
+<li className="hover:text-yellow-500 cursor-pointer">Sign Up</li>
+<li className="hover:text-yellow-500 cursor-pointer">Points Game</li>
+<li className="hover:text-yellow-500 cursor-pointer">Points Store</li>
+<li className="hover:text-yellow-500 cursor-pointer">Contact</li>
+</ul>
+)}
+</div>
+
+
+{/* Main Content */}
+<div className="flex-1 flex flex-col items-center justify-center text-center p-6 bg-[url('/smokey_dark_bg.jpg')] bg-cover bg-center">
+<motion.h1
+initial={{ opacity: 0, scale: 0.8 }}
+animate={{ opacity: 1, scale: 1 }}
+transition={{ duration: 1 }}
+className="text-7xl font-extrabold text-yellow-500 drop-shadow-2xl"
+>
+FRESH FOX
+</motion.h1>
+
+
+<motion.img
+src="/dapper_fox_gold.png"
+alt="Dapper Fox Logo"
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 1.2 }}
+className="mt-6 w-72 drop-shadow-xl"
+/>
+
+
+<Card className="mt-10 bg-black/60 border border-yellow-500 text-white max-w-xl">
+<CardContent className="p-6 text-xl leading-relaxed">
+<p>
+Sign up today and start with <span className="text-yellow-400 font-bold">100 FREE POINTS</span>!
+</p>
+<p className="mt-4">
+Redeem points in the store or gamble them in the slot‑style Points Game.
+</p>
+</CardContent>
+</Card>
+</div>
+</div>
+);
+}
